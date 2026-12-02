@@ -39,3 +39,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-e3-s05-forstyrrelsesbrief.md`
   summary: The shared `app/static/begrunnelse.js` (screen A brief and screen C justification) is never executed by an automated test; only its source text is checked.
   evidence: The repo has no JS harness (no package.json, jsdom or browser runner). A misspelled `data-ki-*` attribute or a thrown error would pass every test. The manual UU rows for the brief in `docs/ux/dashbord.md` §6 cover it until a harness exists.
+- source_spec: `_bmad-output/implementation-artifacts/spec-e3-s07-readme-for-ai-laget.md`
+  summary: README hard-codes the recording date («tatt opp 02.12.2026») and that all 15 calls have a recording, and no test fails if a prompt bump or a new recording makes that stale.
+  evidence: Recordings are dropped when the prompt version or facts hash changes (E3-S06). README must be updated by hand when `scripts/ta_opp_begrunnelser.py --kjor` is run again; a test reading the date from `data/begrunnelser_opptak.json` would settle it.
