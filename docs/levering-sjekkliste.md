@@ -91,8 +91,8 @@ Sensor kloner repoet ved fristen, følger README, kjører appen og testene, lese
 |---|---|---|---|
 | 1 | **PR #13** (logg og notat etter PR #12) får Approve og merges | Felipe eller Thomas | ☐ |
 | 2 | **PR #14** (E3-S06) får Approve, og gruppa godtar PRD-endringen (FR13, bare 08.10) | Felipe eller Thomas | ☐ |
-| 3 | **Felipe bekrefter** at opptaket kan bruke testradene for 08.10 bare til visning (spec-valg O3) | Felipe | ☐ |
-| 4 | **Opptaket:** `scripts/ta_opp_begrunnelser.py --kjor` (høyst 16 kall), commit `data/begrunnelser_opptak.json`, kostnad i beslutning 13, og sjekk av merket i forhåndsvisningen | 2 og 3 | ☐ |
+| 3 | **Felipe bekrefter** at opptaket kan bruke testradene for 08.10 bare til visning (spec-valg O3) | Felipe | ✅ 02.12: Felipe bekreftet i en melding til Theodor: bare visning, ingen fasit og ingen endring av låste filer. Ført på grenen til PR #14 (`0e4e009`) |
+| 4 | **Opptaket:** `scripts/ta_opp_begrunnelser.py --kjor` (høyst 16 kall), commit `data/begrunnelser_opptak.json`, kostnad i beslutning 13, og sjekk av merket i forhåndsvisningen | 3 | ✅ 02.12: 16 kall, alle godtatt (`3550cc2`, PR #14). Kostnaden er høyst USD 0,000254, og nøkkelen har brukt USD 0,0041 av 20 (beslutning 13). Theodor så merket «Testmodus (opptak av ekte svar)», tatt opp 02.12.2026, i forhåndsvisningen av PR #14 med Preview satt til `LLM_MODUS=test` |
 | 5 | **E3-S07:** README for AI-laget (testmodus som standard, ekte modus med `.env`, demovinduet) og ny klone-test, kjørt av en annen enn den som skrev README | 4 | ☐ |
 | 6 | **FR12, lesersjekken:** en person utenfor gruppa leser briefen for standardvinduet. Resultatet føres i UX §6 | Kan gjøres når som helst, helst etter 4 | ☐ |
 | 7 | **Lukking av E3:** kostnadsoverslaget i beslutning 13 sjekkes mot OpenRouters priser, og det avgjøres om Preview skal tilbake til `LLM_MODUS=test` | 5 | ☐ |
