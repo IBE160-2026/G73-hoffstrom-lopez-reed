@@ -86,6 +86,10 @@ Det ble gjort 1 kall: briefen med 3 varsler (24.06.2025 08:00). Med 2–3 varsle
 
 Det ble gjort 1 kall: briefen med 3 varsler (24.06.2025 08:00). Avstand, fart og retning skal nå skrives i fortid, ved siste posisjon, og kontrollen avviser presens. Svaret ble godtatt (KI-GENERERT), med 562 tegn og 5 setninger, alle i fortid («NYKSUND var ved siste posisjon 212 km fra havna med 13,7 knop på vei mot havna.»). Modellen tok ikke med tidspunktet for siste posisjon, selv om det sto i faktaene. Kallet gikk til Particle AI, brukte ingen resonnering, brukte 1 247/213 tokens og kostet USD 0,00013.
 
+### Opptaket for demovinduet, 02.12.2026 (E3-S06)
+
+`scripts/ta_opp_begrunnelser.py --kjor` ble kjørt lokalt én gang, med `LLM_MODUS=ekte` bare for kjøringen, for 08.10.2025 08:00 (spec-valg O1). Felipe hadde bekreftet at testradene brukes bare til visning, uten fasit (O3). Prompt-versjonene var `begrunnelse-v8` og `brief-v4`. Det ble gjort 16 kall, 15 begrunnelser og 1 brief, og alle 16 ble godtatt (KI-GENERERT) og lagret i `data/begrunnelser_opptak.json`. Begrunnelsene er 109–310 tegn, og briefen er 429 tegn. Skriptet tar ikke vare på `usage` per kall, så kostnaden er hentet fra nøkkelens forbruk hos OpenRouter (`/api/v1/key`) rett etter kjøringen. Det var USD 0,000254 for 02.12 (UTC), og like mye for hele uka, så det kom ikke noe annet forbruk på nøkkelen denne uka. Summen er en øvre grense for opptaket, og den gir om lag USD 0,000016 per kall. Nøkkelen har brukt USD 0,0041 totalt, av grensen på USD 20.
+
 ## Begrunnelse
 
 Nøkkelen med hard bruksgrense er det eneste som faktisk setter et tak på forbruket når appen kjører på flere instanser. Adapteren gjør leverandøren byttbar (A8), så valget koster lite å endre: modellen og routingen er miljøvariabler, og klienten er én fil.
