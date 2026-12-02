@@ -409,9 +409,10 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 
 **Test:** `tests/test_begrunnelse.py::test_testmodus_bruker_opptak`
 
-### E3-S07 — README for AI-laget ☐
+### E3-S07 — README for AI-laget ◐
 **Krav:** NFR1 · **Avhenger av:** E3-S06
-- README forklarer testmodus (standard) og ekte modus (`.env`), og hva sensor ser i hvert av dem.
+- README forklarer testmodus (standard) og ekte modus (miljøvariabler i terminalen, spec-valg R1), og hva sensor ser i hvert av dem.
+- Skrevet (spec `spec-e3-s07-readme-for-ai-laget`): README har avsnittet «KI-laget» og briefen og forklaringen under «Hva du skal se». Ekte modus settes med miljøvariabler i terminalen, fordi appen ikke leser `.env` selv (spec-valg R1). Klone-test gjenstår (Thomas). Storyen blir ✅ når resultatet hans er logget.
 
 **Test:** klone-testen fra E1-S16 gjentas med AI-laget.
 
@@ -492,3 +493,4 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 - **2026-11-18** — E0-S22 er ferdig. Faglærer svarte at `technology.md` var en rest og ikke skal brukes, så den er fjernet. Han deler ut en OpenRouter-nøkkel med bruksgrense til testing. Navnet `OPENROUTER_API_KEY` står i `.env.example`, og nøkkelen legges bare i den lokale `.env`. Hvilken leverandør E3 bruker (arkitekturen sier fortsatt Anthropic), er ikke avgjort her (Theodor Gimming).
 - **2026-11-18** — E3-S01–S03 er ferdige på `epic/e3-ai-lag`: adapter med testmodus, input fra modellens egne data og ekte klient mot OpenRouter (beslutning 13). E3-S03 sier nå `openrouter_klient.py` og `OPENROUTER_API_KEY` i stedet for `anthropic_klient.py` og `ANTHROPIC_API_KEY` (Theodor Gimming).
 - **2026-11-18** — E3-S04 er ferdig på `epic/e3-ai-lag`: skjerm C med begrunnelsen, JSON-endepunktet og UU-radene i UX §6 (☐ til manuell sjekk). Kjernen i E1-S11 er levert her (Theodor Gimming).
+- **2026-12-02** — E3-S07 er ◐: README forklarer KI-laget, testmodus som standard, merkene på skjerm A og C, ekte modus med miljøvariabler og kallgrensen. README beskriver opptaket fra PR #14, så PR-en merges etter den. Klone-testen gjenstår (Thomas) (Theodor Gimming).
