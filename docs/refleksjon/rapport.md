@@ -7,7 +7,7 @@
 **Gruppenavn:** G73 – G73-hoffstrom-lopez-reed
 
 **Gruppemedlemmer:**
-- Theodor Gimming - [Student-ID/E-post]
+- Theodor Gimming Hoffstrøm - [Student-ID/E-post]
 - Felipe Knudstad-Lopez - [Student-ID/E-post]
 - Thomas Kvile-Reed - [Student-ID/E-post]
 
@@ -210,7 +210,7 @@
 
 ### 7.4 Personlig refleksjon (individuelt)
 
-**Theodor Gimming:**
+**Theodor Gimming Hoffstrøm:**
 [Personlig refleksjon over egen læring og utvikling]
 
 **Felipe Knudstad-Lopez:**
