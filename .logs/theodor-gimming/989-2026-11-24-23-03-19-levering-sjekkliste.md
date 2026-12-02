@@ -34,3 +34,20 @@ Kursmaterialet skulle ikke kopieres inn. Arbeidet skulle gjøres på en egen gre
 - Rydde i `docs/epics.md`: status for KAN-storyene, og hva av E1-S11 og E1-S12 som er levert gjennom E3-S04 og E2-S09.
 - README: lenker til PRD, arkitektur, epics, UX, `.logs/` og `notater.md`, en kort mappeoversikt, og én form av Theodors navn (README sier «Theodor Gimming Hoffstrøm»).
 - Vurdere en linter eller formatter (for eksempel `ruff`) og én opprydningsrunde i koden før levering.
+
+## 2026-12-02 kl. 15:35 — Theodor Gimming
+
+### Oppgave
+Theodor ba om å oppdatere punkt 3 og 4 i sjekklista (§2) i PR #15.
+
+### Plan
+- Sette punkt 3 og 4 til ✅ med dato og kilde. Ingenting annet i sjekklista skulle endres.
+
+### Resultat
+- **Punkt 3:** Felipe har bekreftet O3 (`0e4e009`).
+- **Punkt 4:** opptaket er gjort med 16 kall, og alle ble godtatt (`3550cc2`). Kostnaden står i beslutning 13, og merket er sjekket i forhåndsvisningen.
+- Punkt 4 avhenger nå bare av punkt 3. Opptaket ble kjørt før PR #14 fikk review, slik Theodor ba om 02.12.
+- Punktet «oppdater sjekklista i PR #15» i `issues.md` står på grenen til PR #17. Det lukkes der eller etter merge, ikke her, for å unngå en konflikt.
+
+### Åpne punkter
+- README-radene i §1.6 og statusen for E3-S07 bør oppdateres når PR #16 og #17 er merget.
