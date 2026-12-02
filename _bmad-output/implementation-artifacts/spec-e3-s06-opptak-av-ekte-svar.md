@@ -86,6 +86,8 @@ context:
 - Built by the implementation subagent (2026-11-24): `prompt_versjon`, `fakta_hash`, `opptak_for`, `MERKE_OPPTAK` with the date (`Begrunnelse.tatt_opp`), test-mode lookup in `testtekst`/`testbrief`, `naa` from the routes, and the script with plan mode and `--kjor`. The templates `anlop.html` and `forside.html` got one line each to show the date (O2). They were not in the Code Map. Suite: 839 passed.
 - The plan only warns about an old prompt version, not about changed facts. Checking the facts would mean running Modell v1 on 08.10, and plan mode runs no model (O3). With `--kjor` the facts are hashed again anyway.
 - `--kjor` was not run. `data/begrunnelser_opptak.json` does not exist until Felipe has confirmed (O3) and Theodor has run the script.
+- 2026-12-02: Felipe confirmed O3 (in a message to Theodor). Theodor ran `--kjor`: 16 calls, all accepted, committed in `3550cc2`, cost in decision 13. Theodor checked the label and the date in the PR #14 preview with Preview set to `LLM_MODUS=test`.
+- **Known limitation (Theodor, 2026-12-02, not fixed):** the ship's historical mean deviation (`fartoy_snittavvik_min`, `app/begrunnelse/input.py:114-117`) is written in minutes even above 90 min («i snitt omtrent 301 min tidligere», G O SARS), while other deviations use «t og min». Fixing it changes the facts, so the facts hash no longer matches and the recording falls back to the template. It is left as it is and mentioned as a known limitation.
 
 ## Review Triage Log
 
