@@ -142,3 +142,40 @@ Leser de cachede AIS-sporene og utleder to etiketter per seilas: `arrival_in_are
 ## Hvor data havner
 
 Alt hentet og utledet data havner i `pipeline/data/` — **gitignored**, aldri committet. Den kan **ikke** lenger regenereres fra API-et (se «Pipelinen (låst)»). Mistes den, mister man bare muligheten til å kjøre `derive_arrivals.py` på nytt. Appen og testene trenger den ikke. Den kan bli flere gigabyte ved full historikk. Ikke forsøk å legge den til i git.
+
+## Dokumentasjon og prosess
+
+Planene ble brukt og oppdatert underveis. Hvert dokument har en endringslogg med datoer.
+
+- [`docs/brief.md`](docs/brief.md): produktbriefen, altså problemet, brukeren og målene.
+- [`docs/prd.md`](docs/prd.md): kravene (FR og NFR) og akseptkriteriene.
+- [`docs/arkitektur.md`](docs/arkitektur.md): arkitekturen (A1–A8), mappestrukturen (§5) og driften på Vercel (§11).
+- [`docs/epics.md`](docs/epics.md): epics og stories med status, og sporbarheten fra krav til stories.
+- [`docs/ux/dashbord.md`](docs/ux/dashbord.md): skjermskisser, tilstander, fargetokener og UU-sjekklista (§6).
+- [`docs/beslutninger/`](docs/beslutninger/): 13 nummererte beslutninger med begrunnelse.
+- [`docs/resultater.md`](docs/resultater.md): resultatnotatet for modellen mot baselinen.
+- [`docs/plan.md`](docs/plan.md): faseplanen og arbeidsdelingen.
+- [`_bmad-output/implementation-artifacts/`](_bmad-output/implementation-artifacts/): én spec per story, med review- og triage-logg.
+
+**KI-bruk og logger**
+
+- [`.logs/`](.logs/): én mappe per gruppemedlem, med en logg per arbeidsøkt (oppgave, plan, resultat og åpne punkter). Åpne punkter står i `issues.md` i hver mappe.
+- [`docs/refleksjon/notater.md`](docs/refleksjon/notater.md): KI-feil vi fanget, med dato og commit.
+- [`docs/prompts/`](docs/prompts/): promptloggen fra den tidlige fasen (september og oktober).
+- [`docs/refleksjon/rapport.md`](docs/refleksjon/rapport.md): refleksjonsrapporten.
+
+## Mappestruktur
+
+```
+app/            Flask-appen: ruter, maler, stilark, prediktorer og KI-laget (app/begrunnelse/)
+data/           committede data appen bruker: utdrag, baseline og modellartefakter (låst)
+docs/           brief, PRD, arkitektur, epics, UX, beslutninger, resultater og refleksjon
+pipeline/       hentestegene som laget datasettet (låst, se «Pipelinen (låst)»)
+scripts/        skript for utdrag, features, trening, evaluering og skjermbilder
+tests/          pytest-testene (og JS-tester i tests/js/)
+_bmad-output/   specene for hver story
+.logs/          sesjonslogger per gruppemedlem
+wsgi.py         inngangspunktet for appen, lokalt og på Vercel
+```
+
+Den fullstendige strukturen står i arkitektur §5, og filene bak hvert krav står i §10.
