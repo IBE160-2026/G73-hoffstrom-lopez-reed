@@ -412,10 +412,10 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 
 **Test:** `tests/test_begrunnelse.py::test_testmodus_bruker_opptak`, `tests/test_ruter.py::test_skjerm_a_og_c_viser_opptaket`, `tests/test_opptak_skript.py`
 
-### E3-S07 — README for AI-laget ◐
+### E3-S07 — README for AI-laget ✅
 **Krav:** NFR1 · **Avhenger av:** E3-S06
 - README forklarer testmodus (standard) og ekte modus (miljøvariabler i terminalen, spec-valg R1), og hva sensor ser i hvert av dem.
-- Skrevet (spec `spec-e3-s07-readme-for-ai-laget`): README har avsnittet «KI-laget» og briefen og forklaringen under «Hva du skal se». Ekte modus settes med miljøvariabler i terminalen, fordi appen ikke leser `.env` selv (spec-valg R1). Klone-test gjenstår (Felipe, fordi Thomas' Mac ble ødelagt, 09.12). Storyen blir ✅ når resultatet er logget.
+- Skrevet (spec `spec-e3-s07-readme-for-ai-laget`): README har avsnittet «KI-laget» og briefen og forklaringen under «Hva du skal se». Ekte modus settes med miljøvariabler i terminalen, fordi appen ikke leser `.env` selv (spec-valg R1). Klone-testen er kjørt av Felipe 09.12 på egen Mac i en tom mappe mot `main`, fordi Thomas' Mac ble ødelagt. Den virket: `pytest` ga 841 grønne, appen viste 15 anløp, Modell v1 og merket «Testmodus (opptak av ekte svar)». Tiden er anslått til ca. 3–5 min (`.logs/felipe-knudstad-lopez/`).
 
 **Test:** klone-testen fra E1-S16 gjentas med AI-laget.
 
@@ -498,3 +498,4 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 - **2026-11-18** — E3-S04 er ferdig på `epic/e3-ai-lag`: skjerm C med begrunnelsen, JSON-endepunktet og UU-radene i UX §6 (☐ til manuell sjekk). Kjernen i E1-S11 er levert her (Theodor Gimming).
 - **2026-11-24** — E3-S06: opptak av ekte svar bare for 08.10.2025 08:00 (spec-valg O1), merket «Testmodus (opptak av ekte svar)» med dato (O2), og testrader bare til visning i opptakskjøringen (O3). Koden og testene er ferdige, og selve opptaket kjøres etter at Felipe har bekreftet (Theodor Gimming).
 - **2026-12-02** — E3-S07 er ◐: README forklarer KI-laget, testmodus som standard, merkene på skjerm A og C, ekte modus med miljøvariabler og kallgrensen. README beskriver opptaket fra PR #14, så PR-en merges etter den. Klone-testen gjenstår (Thomas) (Theodor Gimming).
+- **2026-12-09** — E3-S07 er ferdig. Felipe kjørte klone-testen med KI-laget mot `main` (841 grønne, ca. 3–5 min, anslått), og tiden står i README. E3-S01–S07 er dermed ferdige, og E3-S08 (kart) er ikke startet (Theodor Gimming).

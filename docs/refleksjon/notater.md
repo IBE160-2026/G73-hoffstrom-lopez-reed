@@ -401,3 +401,13 @@ Råmateriale til refleksjonsrapporten, ikke ferdig tekst. **Regel:** hver gang v
 - **Hvordan det ble oppdaget:** Claude leste diffen igjen før commit 09.12.
 - **Resultat:** begge stedene bruker nå navn eller ingen pronomen (E0-S16, 09.12).
 - **Lærdom (råt):** regelen fra 18.11 nådde ikke underagenten, fordi den bare stod i notatene. Den må stå i oppdraget til agentene, eller i `CLAUDE.md`.
+
+## 2026-12-09 — Klone-testen startet i en gammel lokal kopi, igjen (E3-S07)
+
+- **Hva:** I klone-testen for E3-S07 brukte Felipe først en gammel lokal kopi av repoet fra før 17.11. Den hadde 179 tester og ingen `wsgi.py`, så README-kommandoen `flask --app wsgi run` kunne ikke virke. I en ny klone i en tom mappe (`~/Desktop/klone-test`) virket alt: 841 grønne, og 15 anløp med merket for opptaket.
+- **Hvordan det ble oppdaget:** det første forsøket feilet, og Felipe så at kopien var gammel (antallet tester og `wsgi.py` som manglet).
+- **Resultat:** testen ble gjort på nytt i en tom mappe, og den er gyldig (`.logs/felipe-knudstad-lopez/`, 09.12). Ingen endring i koden.
+- **Lærdom (råt):**
+  - Samme mønster som 03.11, da `git clone` feilet fordi mappa fantes fra før, og testen fortsatte i en gammel kopi. Da ble feilen skjult, og nå ble den synlig.
+  - En klone-test må alltid starte med en ny `git clone` i en mappe som ikke finnes fra før. Ellers tester man en gammel versjon, ikke README på `main`.
+  - Sjekk etter kloningen at det er riktig versjon, for eksempel med `git log -1` mot `origin/main` og antallet tester.
