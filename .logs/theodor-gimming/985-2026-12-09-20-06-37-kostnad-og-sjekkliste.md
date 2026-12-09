@@ -51,3 +51,24 @@ Føre inn Felipes klone-test for E3-S07, skrive funnet om den gamle lokale kopie
 
 ### Åpne punkter
 Ingen nye. Lesersjekken av briefen (FR12) og omskrivingen av rapporten står fortsatt i `issues.md`.
+
+## 2026-12-09 kl. 20:46 — Theodor Gimming
+
+### Oppgave
+Theodor bestemte at E3-S08 (kart) ikke blir bygd, fordi det ikke er tid før levering 15.12. Storyen skulle merkes som utsatt i `epics.md` med begrunnelse og nevnes under begrensninger og videre arbeid i rapportutkastet. Ingenting av kartet skulle lages, og arbeidet skulle merges når suiten var grønn.
+
+### Plan
+- Ny status ⏸ utsatt i forklaringen øverst i `epics.md`, fordi forklaringen bare hadde ✗ forkastet, som betyr noe annet.
+- Ny 2.5 «Begrensninger og videre arbeid» i rapporten, merket UTKAST. 4.2 i malen handler om begrensninger ved KI, ikke ved produktet.
+
+### Resultat
+- **`epics.md`:** E3-S08 står som ⏸ utsatt, med begrunnelse og en linje i endringsloggen.
+- **Sjekklista §2:** punkt 9 står som utsatt.
+- **Rapporten:**
+  - ny 2.5 om det som ikke er bygd (kart og tidsvelger), begrensningene i resultatet og i KI-laget, og videre arbeid, med kilder;
+  - 7.2 viser til 2.5;
+  - 2.4 sa at PR #14 og #16 var åpne, og er rettet til at de er merget 09.12.
+- Ingen kode er endret.
+
+### Åpne punkter
+Ingen nye.

@@ -97,7 +97,7 @@ Sensor kloner repoet ved fristen, følger README, kjører appen og testene, lese
 | 6 | **FR12, lesersjekken:** en person utenfor gruppa leser briefen for standardvinduet. Resultatet føres i UX §6 | Kan gjøres når som helst, helst etter 4 | ☐ |
 | 7 | **Lukking av E3:** kostnadsoverslaget i beslutning 13 sjekkes mot OpenRouters priser, og det avgjøres om Preview skal tilbake til `LLM_MODUS=test` | 5 | ☐ |
 | 8 | **Kommentarer på PR #11 og PR #12:** Thomas og Felipe skriver hva de sjekket før merge (begge ble merget uten review) | — | ☐ |
-| 9 | E3-S08 Kart (valgfri): bare hvis 1–7 er ferdige før 3.12. Foreslås droppet | — | foreslått droppet |
+| 9 | E3-S08 Kart (valgfri): bare hvis 1–7 er ferdige før 3.12. Foreslås droppet | — | ⏸ utsatt 09.12: ikke tid før levering (`docs/epics.md`) |
 
 **Merk:** PR #13 og PR #14 legger begge til linjer nederst i `.logs/theodor-gimming/issues.md`. Den som merger sist, må løse en liten konflikt. Denne PR-en rører ikke `issues.md`.
 
