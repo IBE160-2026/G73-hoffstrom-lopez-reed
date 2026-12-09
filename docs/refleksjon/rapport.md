@@ -85,12 +85,37 @@ Faseplanen står i `docs/plan.md`. Fasene ble snudd 16.10, så dashbordet skulle
 - **E1, dashbordet (PR #4, merget 03.11):** datalag, prediktor-grensesnitt (A5), metrikker med regresjonstest, hovedskjermen og README med klone-test (Felipe, ca. 4 min) og UU-sjekk (Thomas).
 - **E2, modellen (PR #5, merget 17.11):** AIS-henting ved kuttpunktet, tilstandsutdrag, features, trening, evaluering og én testkjøring 13.11 (`docs/resultater.md`). Den nye dommen etter faglærers tilbakemelding kom i E2-S11.
 - **Drift (PR #7 og #8, 17.11):** Vercel-deploy.
-- **E3, KI-laget (PR #11 og #12, merget 23.11; PR #14 og #16 åpne):**
+- **E3, KI-laget (PR #11 og #12, merget 23.11; PR #14 og #16, merget 09.12):**
   - begrunnelse per anløp og forstyrrelsesbrief via OpenRouter, med testmodus som standard;
-  - opptak av ekte svar for demovinduet (16 kall, USD 0,000254, beslutning 13 på grenen til PR #14);
-  - README for KI-laget (PR #16).
+  - opptak av ekte svar for demovinduet (16 kall, USD 0,000254, beslutning 13);
+  - README for KI-laget, med klone-test av Felipe 09.12 (PR #16 og #21).
+- **E3-S08 (kart)** ble ikke bygd. Se 2.5.
 - **KI i denne fasen:** den faste flyten var spec → godkjenning → underagent → tre review-lag → triage → mutasjonssjekk (specene i `_bmad-output/implementation-artifacts/`). Ekte kall mot språkmodellen ble bare gjort i avtalte røykkall, og prompt og svar ble logget (beslutning 13, `.logs/theodor-gimming/992-…`).
 
+
+### 2.5 Begrensninger og videre arbeid
+
+> **UTKAST** — laget av KI (Claude) 09.12.2026 bare fra det som står i repoet. Gruppa skriver det om med egne ord før innlevering. Kildene står i parentes.
+
+**Ikke bygd:**
+- **Kart (E3-S08, FR14).** Det er utsatt, fordi det ikke er tid før levering 15.12. Storyen skulle bare startes hvis E3-S01–S07 var ferdige før 3. desember, og E3-S07 ble ferdig 09.12. FR14 er valgfritt og har lavest prioritet i hele prosjektet. Ingenting av kartet er laget (`docs/epics.md`, PRD §4 og §7).
+- **Tidsvelger (E1-S07).** Appen viser bare standardvinduet 08.10.2025 kl. 08:00. Derfor er bare det vinduet tatt opp for testmodus, og ikke 17.09 (`docs/epics.md`, E3-S06 spec-valg O1).
+
+**Begrensninger i resultatet** (`docs/resultater.md`, «Begrensninger»):
+- **Varselet når under halvparten av de forsinkede anløpene.** Av 194 forsinkede Øvrige-anløp ligger bare 57 (6 t) og 78 (24 t) i utvalget modellen brukes på.
+- **Bestått ved 24 t er ikke påvist,** og det lille som var, hviler på avgangshavn og ETD (F13–F14), som vi ikke kan verifisere (beslutning 11).
+- **Rapportert ETA ved kuttet (A1)** har ikke tidsstempel i dataene.
+- **Testperioden er bare høst og vinter.**
+
+**Begrensninger i KI-laget:**
+- **Kallgrensen og cachen gjelder per Vercel-instans,** ikke totalt. Det totale forbruket stoppes av grensen på USD 20 på nøkkelen (beslutning 13, FR11b).
+- **Snittavvik i minutter.** Skipets historiske snittavvik vises i minutter også over 90 min. Det rettes ikke, fordi en retting gjør opptaket ugyldig (E3-S06-specen, 02.12).
+
+**Videre arbeid:**
+- kart (E3-S08);
+- tidsvelger (E1-S07) og opptak for flere vinduer;
+- ny henting av data fra Kystdatahusets nye adresse (beslutning 07 og 09, README «Pipelinen (låst)»);
+- de andre KAN-storyene i E1 som står som ☐ (`docs/epics.md`).
 ---
 
 ## 3. Utfordringer og løsninger
@@ -367,7 +392,7 @@ Lærdommene som går igjen i `notater.md`, i KI-ens egne råformuleringer:
 - Kriteriet for modellen hadde ingen margin før testkjøringen (`docs/resultater.md`).
 - Review før merge ble avtalt, men ingen PR har fått Approve (3.2).
 - Arbeidsdelingen i planen ble ikke fulgt (3.2).
-- Det finnes ingen tidsvelger (E1-S07) og ikke noe kart (E3-S08) (`docs/epics.md`).
+- Det finnes ingen tidsvelger (E1-S07), og kartet (E3-S08) er utsatt fordi det ikke var tid før levering (2.5, `docs/epics.md`).
 
 *Gruppa skriver selv hva vi ville gjort annerledes.*
 - [Tekniske valg]

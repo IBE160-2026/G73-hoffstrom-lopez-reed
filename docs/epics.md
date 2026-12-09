@@ -22,7 +22,7 @@ bygger_på: docs/prd.md, docs/arkitektur.md, docs/ux/dashbord.md
 - **Ny eller endret story underveis** legges til her med neste ledige nummer. Nummer gjenbrukes aldri, og forkastede stories markeres ✗ med begrunnelse.
 - PR-beskrivelsen lister storyene og lenker til sesjonsloggene for øktene (`.logs/<bruker>/`). `docs/prompts/` er historikk til og med 27.10.
 
-Status: ☐ ikke startet · ◐ pågår · ✅ ferdig · ✗ forkastet
+Status: ☐ ikke startet · ◐ pågår · ✅ ferdig · ✗ forkastet · ⏸ utsatt
 
 ---
 
@@ -419,8 +419,9 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 
 **Test:** klone-testen fra E1-S16 gjentas med AI-laget.
 
-### E3-S08 — Kart (valgfri) ☐
+### E3-S08 — Kart (valgfri) ⏸ utsatt
 **Krav:** FR14, UU4 · **Avhenger av:** E3-S07
+- **Utsatt 09.12.2026 (Theodor Gimming):** blir ikke bygd før levering 15.12. Storyen skulle bare startes hvis E3-S01–S07 var ferdige før 3. des., men E3-S07 ble ferdig 09.12, og det er ikke tid til å avklare omfanget, bygge og teste kartet før fristen. FR14 er valgfritt og har lavest prioritet i hele prosjektet (PRD §4 og §7). Ingenting av kartet er laget. Storyen er videre arbeid.
 - Bare hvis E3-S01–S07 er ferdige før 3. des. Utdraget har ingen posisjoner, så omfanget avklares først.
 - Kartet har en tekstlig ekvivalent og alt-tekst.
 
@@ -499,3 +500,4 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 - **2026-11-24** — E3-S06: opptak av ekte svar bare for 08.10.2025 08:00 (spec-valg O1), merket «Testmodus (opptak av ekte svar)» med dato (O2), og testrader bare til visning i opptakskjøringen (O3). Koden og testene er ferdige, og selve opptaket kjøres etter at Felipe har bekreftet (Theodor Gimming).
 - **2026-12-02** — E3-S07 er ◐: README forklarer KI-laget, testmodus som standard, merkene på skjerm A og C, ekte modus med miljøvariabler og kallgrensen. README beskriver opptaket fra PR #14, så PR-en merges etter den. Klone-testen gjenstår (Thomas) (Theodor Gimming).
 - **2026-12-09** — E3-S07 er ferdig. Felipe kjørte klone-testen med KI-laget mot `main` (841 grønne, ca. 3–5 min, anslått), og tiden står i README. E3-S01–S07 er dermed ferdige, og E3-S08 (kart) er ikke startet (Theodor Gimming).
+- **2026-12-09** — E3-S08 (kart, FR14) er utsatt, fordi det ikke er tid før levering 15.12. Ingenting er bygd, og storyen står som videre arbeid (Theodor Gimming).
