@@ -16,11 +16,11 @@ Et AIS-basert beslutningsstøtteverktøy som predikerer når skip faktisk ankomm
 
 Full produktbrief ligger i [`docs/brief.md`](docs/brief.md) (norsk versjon: [`docs/brief.no.md`](docs/brief.no.md)), med utdypende teknisk grunnlag i [`docs/addendum.md`](docs/addendum.md). Beslutninger tatt underveis i datapipelinen er logget enkeltvis i [`docs/beslutninger/`](docs/beslutninger/).
 
-**Kjørende versjon:** <https://g73-hoffstrom-lopez-reed.vercel.app> er åpen uten innlogging og bygges fra `main` på Vercel (arkitektur §11). Den viser det samme som appen lokalt, med standardvinduet 08.10.2025 kl. 08:00.
+**Kjørende versjon:** <https://g73-hoffstrom-lopez-reed.vercel.app> er åpen uten innlogging og bygges fra `main` på Vercel (arkitektur §11). Den viser de samme dataene som appen lokalt, med standardvinduet 08.10.2025 kl. 08:00. KI-tekstene skrives der av språkmodellen mens siden kjører, merket «KI-GENERERT» (se «KI-laget»).
 
 ## Kom i gang
 
-Appen er et dashbord som spiller av historiske anløp til Bergen Havn og viser når hvert skip er predikert å ankomme. Den bruker data som ligger i repoet, så du trenger verken API-nøkler, `.env` eller nettilgang etter installasjonen.
+Appen er et dashbord som spiller av historiske anløp til Bergen Havn og viser når hvert skip er predikert å ankomme. Den bruker data som ligger i repoet, så du trenger verken API-nøkler, `.env` eller nettilgang etter installasjonen. Det gjelder også KI-laget: uten noe oppsett går det i testmodus (se «KI-laget» under).
 
 **Du trenger:** Python 3.9 eller nyere, og git. Sjekk med `python3 --version` (Windows: `py --version`).
 
@@ -85,6 +85,8 @@ flask --app wsgi run --port 8000
 - Panelet «Treffsikkerhet: modell mot baseline» viser testperioden med dom per horisont. På ±30 min står **bestått ved 6 t** (+9,4 prosentpoeng, 95 % KI [6,0; 12,8]) og **ikke påvist ved 24 t** (+0,8, [−2,0; 3,6]). Modellen må være minst 3 prosentpoeng bedre enn baselinen. Intervallet vises, men avgjør ikke dommen. Regelen kom fra faglærers tilbakemelding og ble tatt inn etter testkjøringen, i strengere retning. Etter den opprinnelige regelen var begge bestått. Varsel-F1 er bestått ved begge. Se [`docs/resultater.md`](docs/resultater.md).
 - Varselet kan bare nå under halvparten av de forsinkede anløpene, uansett hvor god modellen er. Av 194 forsinkede ikke-rutegående anløp i testperioden ligger bare 57 (6 t) og 78 (24 t) i utvalget modellen brukes på. Resten er turer inne i havneområdet ved kuttet eller anløp uten AIS-posisjon, og de får baselinen (beslutning 12, `docs/brief.md`).
 - Under 640 px bredde vises anløpene som kort i stedet for tabell.
+- Øverst, over prediktor-stripa, står «Oversikt over vinduet». Det er briefen: noen setninger om anløpene med varsel, her OCEAN RESPONSE. Over teksten står merket «Testmodus (opptak av ekte svar), tatt opp 02.12.2026». Teksten er et ekte svar fra språkmodellen, tatt opp på forhånd, så du trenger ingen nøkkel for å se det.
+- Klikk på et skip i lista, for eksempel G O SARS. Detaljsiden har en kort forklaring på prediksjonen, under overskriften «Om prediksjonen», eller «Hvorfor avvik er ventet» når anløpet har varsel (OCEAN RESPONSE). Den har samme merke og dato som briefen. Med standardinnstillingen har alle de 15 anløpene i vinduet et opptak.
 
 ![Hovedskjermen i standardvinduet, 1280 px](docs/ux/skjermbilder/hovedskjerm-desktop.png)
 
@@ -95,6 +97,52 @@ Skjermbildet lages med et eget skript som ikke er en del av testene. Se [`docs/u
 - *`flask: command not found` eller `pytest: command not found`:* det virtuelle miljøet er ikke aktivert. Kjør `source .venv/bin/activate` (Windows: `.venv\Scripts\Activate.ps1`) i samme terminal.
 - *`Address already in use`:* et annet program bruker port 8000. Start med `flask --app wsgi run --port 8001` og åpne <http://127.0.0.1:8001>.
 - *`WARNING: You are using pip version …`:* advarselen er ufarlig. Installasjonen er ferdig når det står `Successfully installed`.
+
+## KI-laget
+
+Appen har et KI-lag som skriver to tekster: briefen øverst på hovedskjermen og forklaringen på detaljsiden for hvert anløp. Tekstene bygges bare av det modellen selv vet ved kuttet. Til OpenRouter sendes faktaene om anløpet: skipsnavn, skipsgruppe, tider, posisjon, fart og retning fra AIS, tidligere anløp og prediksjonen. MMSI og seilas-ID sendes ikke. Promptene står i [`app/begrunnelse/prompt.md`](app/begrunnelse/prompt.md) og [`app/begrunnelse/prompt_brief.md`](app/begrunnelse/prompt_brief.md). Fasiten (faktisk ankomst) sendes aldri. Hver tekst har et merke over seg, så du alltid ser hvor den kommer fra.
+
+**Testmodus er standard.** Uten `.env`, nøkkel eller nett går KI-laget i testmodus (`LLM_MODUS=test`). Testmodus gjør aldri kall mot nettet.
+
+- I demovinduet 08.10.2025 kl. 08:00 viser testmodus opptak av ekte svar fra språkmodellen. Merket er «Testmodus (opptak av ekte svar)» med datoen for opptaket, «tatt opp 02.12.2026». Opptakene ligger i `data/begrunnelser_opptak.json`.
+- Et opptak brukes bare så lenge prediktoren, prompten og faktaene om anløpet er de samme som da det ble tatt opp. Ellers, og for andre vinduer, viser appen en fast mal-tekst merket «Testmodus».
+
+**Ekte modus er valgfri.** Da skriver språkmodellen tekstene mens appen kjører. Den bruker `deepseek/deepseek-v4.1-flash-1017` gjennom OpenRouter (beslutning 13, [`docs/beslutninger/13-openrouter-og-modell.md`](docs/beslutninger/13-openrouter-og-modell.md)). Svar fra modellen er merket «KI-GENERERT».
+
+Ekte modus trenger to miljøvariabler: `LLM_MODUS=ekte` og `OPENROUTER_API_KEY`. Nøkkelen er kursnøkkelen fra faglærer, med en grense på USD 20. Den står aldri i git. Appen leser ikke `.env` selv, så sett variablene i terminalen før du starter appen:
+
+macOS og Linux (`read -rs` venter på nøkkelen uten å vise den, så den havner ikke i historikken. Lim inn nøkkelen og trykk Enter):
+
+```
+export LLM_MODUS=ekte
+read -rs OPENROUTER_API_KEY
+export OPENROUTER_API_KEY
+flask --app wsgi run --port 8000
+```
+
+Windows (PowerShell):
+
+```
+$env:LLM_MODUS = "ekte"
+$env:OPENROUTER_API_KEY = "<nøkkelen>"
+flask --app wsgi run --port 8000
+```
+
+PowerShell lagrer linjen med nøkkelen i PSReadLine-historikken.
+
+Variablene gjelder bare i den terminalen. Du går tilbake til testmodus med `unset LLM_MODUS OPENROUTER_API_KEY` (PowerShell: `Remove-Item Env:LLM_MODUS, Env:OPENROUTER_API_KEY`). Alle andre verdier enn `ekte` gir testmodus, så sjekk at merket sier «KI-GENERERT».
+
+Siden venter aldri på språkmodellen. Den viser «Henter forklaring …» eller «Henter oversikt …» til svaret kommer. Hvert svar kontrolleres før det vises, og hvis noe går galt, viser appen mal-teksten i stedet. Siden virker som før og svarer alltid med status 200.
+
+- Mangler nøkkelen eller er den ugyldig, er nettet nede, eller blir svaret avvist i kontrollen, er merket «Testmodus (ekte kall feilet)».
+- Hver prosess gjør høyst `LLM_MAKS_KALL` forsøk (standard 20). Mislykkede og avviste forsøk teller også, mens en manglende nøkkel ikke teller. Etter det er merket «Testmodus (kallgrensen er nådd)».
+- Svarene caches i minnet, så samme side to ganger gir ikke et nytt kall. Etter en feil viser samme side «Testmodus (ekte kall feilet)» i opptil 300 sekunder (`LLM_FEIL_TTL_S`) før den prøver igjen.
+
+Når vinduet ikke har noen varsler, eller prediktoren er baselinen (`PREDIKTOR=baseline`), skriver appen briefen selv uten noe kall, både i testmodus og ekte modus. Den er merket «Laget av appen».
+
+Alle variablene og standardverdiene står i [`.env.example`](.env.example).
+
+**Produksjon.** Den kjørende versjonen på Vercel går i ekte modus, med nøkkelen i Vercels miljøvariabler. Der står det derfor «KI-GENERERT» over tekstene, mens en fersk klone viser opptaket. Kallgrensen gjelder per Vercel-instans.
 
 ## Datakilder
 
