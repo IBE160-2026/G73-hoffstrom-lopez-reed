@@ -387,3 +387,17 @@ Råmateriale til refleksjonsrapporten, ikke ferdig tekst. **Regel:** hver gang v
 - **Hvordan det ble oppdaget:** gjennom review med tre lag i `bmad-build`, før skriptet ble kjørt mot nettet. Ingen kall ble gjort, og ingenting gikk tapt.
 - **Resultat:** ugyldige oppføringer droppes, og gamle opptak beholdes når et nytt svar mangler. Fila skrives atomisk. Det er to nye tester for dette (`85359b2`, PR #14).
 - **Lærdom (råt):** et skript som bruker penger, bør feile før kallene, ikke etter. Det som er betalt for, må skrives trygt, også når fila fra før er rar. Testene dekket ikke en ny kjøring med feil, fordi underagenten bare testet første kjøring.
+
+## 2026-12-09 — Avkryssingen `[x ]` ødela tre punkter i issues.md (E0-S16)
+
+- **Hva:** 02.12 lukket Claude tre punkter i `.logs/theodor-gimming/issues.md` med et skript som satte sammen `"- [x" + linje[3:]`. Linja startet med `- [ ] `, så resultatet ble `- [x ] …` i stedet for `- [x] …` (`0e4e009`, `a0dcaa4`). Markdown viser ikke `[x ]` som en avkrysset boks.
+- **Hvordan det ble oppdaget:** Claude så det i konfliktblokken da PR #14 ble slått sammen med `main` 09.12.
+- **Resultat:** rettet i merge-commiten for PR #14, der alle `[x ]` ble til `[x]`. Det er 0 igjen.
+- **Lærdom (råt):** sjekk resultatet av en tekstendring som er laget med skript, med et søk etter mønsteret (`grep -c "\[x \]"`), ikke bare at skriptet kjørte uten feil.
+
+## 2026-12-09 — «Resultatet hans» om den som skulle kjøre klone-testen (E3-S07)
+
+- **Hva:** Implementeringsagenten i E3-S07 skrev «Storyen blir ✅ når resultatet hans er logget» om Thomas i `docs/epics.md` (`2ae3a28`, 02.12). Ingen i gruppa har oppgitt pronomen. Samme feil ble ført her 18.11 («før han sier fra»). Da Felipe overtok klone-testen 09.12, skrev Claude «Han følger …» om Felipe i `issues.md`, men rettet det før commit.
+- **Hvordan det ble oppdaget:** Claude leste diffen igjen før commit 09.12.
+- **Resultat:** begge stedene bruker nå navn eller ingen pronomen (E0-S16, 09.12).
+- **Lærdom (råt):** regelen fra 18.11 nådde ikke underagenten, fordi den bare stod i notatene. Den må stå i oppdraget til agentene, eller i `CLAUDE.md`.

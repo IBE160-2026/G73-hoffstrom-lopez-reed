@@ -415,7 +415,7 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 ### E3-S07 — README for AI-laget ◐
 **Krav:** NFR1 · **Avhenger av:** E3-S06
 - README forklarer testmodus (standard) og ekte modus (miljøvariabler i terminalen, spec-valg R1), og hva sensor ser i hvert av dem.
-- Skrevet (spec `spec-e3-s07-readme-for-ai-laget`): README har avsnittet «KI-laget» og briefen og forklaringen under «Hva du skal se». Ekte modus settes med miljøvariabler i terminalen, fordi appen ikke leser `.env` selv (spec-valg R1). Klone-test gjenstår (Thomas). Storyen blir ✅ når resultatet hans er logget.
+- Skrevet (spec `spec-e3-s07-readme-for-ai-laget`): README har avsnittet «KI-laget» og briefen og forklaringen under «Hva du skal se». Ekte modus settes med miljøvariabler i terminalen, fordi appen ikke leser `.env` selv (spec-valg R1). Klone-test gjenstår (Felipe, fordi Thomas' Mac ble ødelagt, 09.12). Storyen blir ✅ når resultatet er logget.
 
 **Test:** klone-testen fra E1-S16 gjentas med AI-laget.
 

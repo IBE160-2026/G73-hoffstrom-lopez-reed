@@ -36,6 +36,12 @@ OpenRouters offentlige prisliste, 18.11.2026, per million tokens. Det billigste 
 
 Prisene endres (DeepSeeks eget endepunkt endrer pris etter tid på døgnet), så overslaget sjekkes på nytt før levering.
 
+**Sjekket mot prisene 09.12.2026.** OpenRouters offentlige liste over endepunkter for `deepseek/deepseek-v4.1-flash-1017` (`/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints`) har 57 endepunkter. **Overslaget holder.**
+- **Det billigste** koster nå USD 0,020 for input og 0,200 for output per million tokens (Sail Research), mot 0,036 og 0,50 18.11. Med prisgulv blir et kall på 700 og 300 tokens omtrent USD 0,000074, og USD 20 dekker omtrent 270 000 kall.
+- **Det dyreste** koster fortsatt 0,60 og 2,40, altså omtrent USD 0,0011 per kall, eller omtrent 17 500 kall.
+- **Briefen** (2 500 og 300 tokens) koster omtrent USD 0,00011 med prisgulv, og høyst omtrent USD 0,0022 på det dyreste endepunktet.
+- **Målt:** de ekte kallene har kostet mindre enn overslaget, fordi svarene er korte og ikke bruker resonnering. Opptaket 02.12 kostet høyst USD 0,000254 for 16 kall. Nøkkelen har brukt USD 0,0041 av USD 20 per 02.12.
+
 - **Forstyrrelsesbriefen (E3-S05):** ett kall per («nå», prediktor), bare når vinduet har varsler. Faktaene for høyst 3 anløp gir omtrent 1 500–2 500 input-tokens og høyst 300 output-tokens (700 tegn er om lag 200–250 tokens), altså under USD 0,0003 per kall med prisgulv. Briefen deler grensen `LLM_MAKS_KALL` med begrunnelsene. Uten varsler, eller på baseline, skriver appen briefen selv og gjør ingen kall. Prøvd 23.11.2026, se «Røykkall brief-v1».
 
 ### Røykkallet 18.11.2026
