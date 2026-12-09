@@ -371,9 +371,19 @@ Råmateriale til refleksjonsrapporten, ikke ferdig tekst. **Regel:** hver gang v
 
 ## 2026-11-23 — Blokkeringsmønsteret `*begrunnelse*` stoppet selve skriptet og ga et falskt negativt resultat i UU-sjekken (E3-S05)
 
-- **Hva:** I UU-sjekken av PR #12 blokkerte Theodor hentingen på skjerm C med `*begrunnelse*` (og `*/begrunnelse`). Mønsteret treffer også `/static/begrunnelse.js`, så skriptet ble aldri kjørt, og «Henter forklaring …» ble stående. Det så ut som en feil i feilgrenen, men koden var riktig. Ifølge Theodor var mønsteret et forslag fra KI. I loggen for denne økten foreslo Claude `*/begrunnelse` (19.11) og `*/brief` (23.11). Da `begrunnelse.js` ble felles for skjerm A og C i E3-S05, og Claude ba om en ny sjekk av skjerm C, ga Claude ikke noe mønster som var trygt mot navnet på skriptet. Det burde Claude ha gjort.
+- **Hva:** I UU-sjekken av PR #12 blokkerte Theodor hentingen på skjerm C med `*begrunnelse*` (og `*/begrunnelse`). Mønsteret treffer også `/static/begrunnelse.js`, så skriptet ble aldri kjørt, og «Henter forklaring …» ble stående. Det så ut som en feil i feilgrenen, men koden var riktig. Mønsteret `*begrunnelse*` ble foreslått av Claude i en egen rådgiver-chat som Theodor bruker ved siden av Claude Code, ikke av Claude Code. Derfor står det ikke i loggen for Claude Code-økten. Der foreslo Claude Code `*/begrunnelse` (19.11) og `*/brief` (23.11). Da `begrunnelse.js` ble felles for skjerm A og C i E3-S05, og Claude Code ba om en ny sjekk av skjerm C, ga den ikke noe mønster som var trygt mot navnet på skriptet. Det burde den ha gjort.
 - **Hvordan det ble oppdaget:** Theodor meldte at blokkert henting på skjerm C ikke virket og ba om årsaken før noe ble endret. Claude sjekket `data-ki-url` (`/anlop/<id>/begrunnelse`) og kjørte skriptet i Node med en henting som feiler. Feilgrenen virket.
 - **Resultat:** riktig mønster er `*/anlop/*/begrunnelse`, og med det besto sjekken. Det står i UX §6. Skriptet kjøres nå i en test (`tests/test_begrunnelse_js.py`, 10 mutanter fanget), så feilgrenen ikke lenger bare sjekkes for hånd.
 - **Lærdom (råt):**
   - Et testoppsett som gir rødt, er ikke det samme som en feil i koden. Finn årsaken før noe endres, slik Theodor ba om.
   - Et blokkeringsmønster må sjekkes mot alle URL-ene siden laster, ikke bare den som skal treffes. Et skript som heter det samme som endepunktet, er en felle.
+
+## 2026-11-24 — Opptaksskriptet kunne miste betalte svar (E3-S06)
+
+- **Hva:** Claudes implementering av `scripts/ta_opp_begrunnelser.py` hadde to feil i flettingen før fila skrives.
+  - En oppføring i den eksisterende fila som ikke var et objekt, ga `AttributeError` i sorteringen. Det skjedde etter alle de betalte kallene, så ingenting ble skrevet.
+  - En ny kjøring der kallene feilet (for eksempel HTTP 402), slettet alle de gode opptakene for vinduet.
+- I tillegg skrev skriptet fila direkte, uten temp-fil, og ytterligere 6 småfunn ble rettet.
+- **Hvordan det ble oppdaget:** gjennom review med tre lag i `bmad-build`, før skriptet ble kjørt mot nettet. Ingen kall ble gjort, og ingenting gikk tapt.
+- **Resultat:** ugyldige oppføringer droppes, og gamle opptak beholdes når et nytt svar mangler. Fila skrives atomisk. Det er to nye tester for dette (`85359b2`, PR #14).
+- **Lærdom (råt):** et skript som bruker penger, bør feile før kallene, ikke etter. Det som er betalt for, må skrives trygt, også når fila fra før er rar. Testene dekket ikke en ny kjøring med feil, fordi underagenten bare testet første kjøring.

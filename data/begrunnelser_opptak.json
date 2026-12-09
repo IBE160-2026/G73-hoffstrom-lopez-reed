@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "merknad": "Opptak av ekte svar for demovinduet (E3-S06). Laget av scripts/ta_opp_begrunnelser.py, lest av appen i testmodus. Ikke rediger for hånd.",
+  "opptak": [
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 2733583,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:27+01:00",
+      "fakta_sha256": "05d83074bb41b800481848d5ea34b3cedf081710a61efd1390a5b908419e7216",
+      "tekst": "Ventes inn i havneområdet kl. 06:15, 45 min før rapportert ETA (07:00). Det er vanlig for denne skipsgruppen.",
+      "skip": "MSC POESIA"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 2766134,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:48:53+01:00",
+      "fakta_sha256": "99935ef03e9b93df9aa276b3b4917d065d0b435d458d25c3dd9679e565f784b5",
+      "tekst": "Ventes inn i havneområdet kl. 07:15, 45 min før rapportert ETA (08:00). Det er vanlig for denne skipsgruppen.",
+      "skip": "ROTTERDAM"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 2787730,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:48:59+01:00",
+      "fakta_sha256": "92f7a9c4b5da5a054219f90bc53302e7ea21cc068de223147251674164a1a278",
+      "tekst": "Ventes inn i havneområdet kl. 10:15, 45 min før rapportert ETA (11:00). Det er vanlig for denne skipsgruppen.",
+      "skip": "VASCO DA GAMA"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3373964,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:19+01:00",
+      "fakta_sha256": "2d4b8d3372ee86db10e035b0e2dc3c8763efa57ef1ed82b5c9829cd1643ce21b",
+      "tekst": "Ventes inn i havneområdet kl. 14:01, 1 t 59 min før rapportert ETA (16:00). Ved siste AIS-posisjon tir 07.10 16:00 var skipet 58 km fra havna med 10,8 knop og på vei bort fra havna. Skipet har 38 anløp, i snitt omtrent 301 min tidligere enn vanlig for skipsgruppen.",
+      "skip": "G O SARS"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3379633,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:21+01:00",
+      "fakta_sha256": "b2abb4c72d2bd9ecace307d1fa6c5937f7632550ec9c3b09f604c934f08620a7",
+      "tekst": "Ventes inn i havneområdet kl. 14:38, 8 min etter rapportert ETA (14:30). Ved siste AIS-posisjon tir 07.10 07:07 var THUN EVOLVE 49 km fra havna med fart under 1 knop. Avgang fra Mongstad var ikke registrert per tir 07.10 14:30.",
+      "skip": "THUN EVOLVE"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3383518,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:48:55+01:00",
+      "fakta_sha256": "9ac31b46974200c40f2d5d17e489d5c05a3866f85daee6c312a765524d4a94e8",
+      "tekst": "Ventes inn i havneområdet kl. 09:15, 45 min før rapportert ETA (10:00). Det er vanlig for denne skipsgruppen.",
+      "skip": "TROLLFJORD"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3386826,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:23+01:00",
+      "fakta_sha256": "efe36cfa64de12d96ca1de02e4212e2c495c21651ebcd6b3316dbb1b76b16f27",
+      "tekst": "Ventes inn i havneområdet kl. 15:22, 1 t 37 min etter rapportert ETA (13:45). Det er 2 t 41 min senere enn vanlig for skipsgruppen. Ved siste AIS-posisjon ons 08.10 07:45 var skipet 19 km fra havna med 8,7 knop og på vei mot havna, og det rekker fram til rapportert ETA med farten ved siste posisjon.",
+      "skip": "OCEAN RESPONSE"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3389238,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:05+01:00",
+      "fakta_sha256": "6a6d703521c6150bed395625ad708569807c1e1a8d9796895e31df8064d8f2b2",
+      "tekst": "Ventes inn i havneområdet kl. 12:21, 45 min før rapportert ETA (13:06). Det er vanlig for denne skipsgruppen.",
+      "skip": "STAVANGERFJORD"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3389310,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:01+01:00",
+      "fakta_sha256": "fd547470e90d950e6cc025a33dfd8fa71d0a88a2ab9001f0cbcf46e2705ccc27",
+      "tekst": "Ventes inn i havneområdet kl. 10:40, 50 min før rapportert ETA (11:30). Ved siste AIS-posisjon ons 08.10 01:22 var skipet 32 km fra havna. Avgang fra Kollsnes var ikke registrert per ons 08.10 05:30.",
+      "skip": "ELEKTRON"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3390265,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:08+01:00",
+      "fakta_sha256": "f5d14e4b1820aa6a833a5cdfaa2b54d8d09dc6f0c0eef5cd3b72082e23547e31",
+      "tekst": "Ventes inn i havneområdet kl. 13:56, 64 min før rapportert ETA (15:00). Det er vanlig for denne skipsgruppen. Skipet var allerede i havneområdet.",
+      "skip": "BERGEN TANK"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3390320,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:48:50+01:00",
+      "fakta_sha256": "5b4665314077b28a3a9aef4d9807a02cc69f562be75c7217d0ac28fd080730a0",
+      "tekst": "Ventes inn i havneområdet kl. 06:51, 2 t 9 min før rapportert ETA (09:00). Ved siste AIS-posisjon ons 08.10 03:00 var skipet 73 km fra havna med 9,6 knop og på vei mot havna, og det rekker fram til rapportert ETA med farten ved siste posisjon. Avgang fra Bergen var registrert ca. 42 timer før ons 08.10 03:00.",
+      "skip": "EINARSON"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3390845,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:15+01:00",
+      "fakta_sha256": "6438f81efd736acf26ba679881d4daf5aa0b97e5b252f5cc52fff00abdc9ed73",
+      "tekst": "Ventes inn i havneområdet kl. 14:00, 45 min før rapportert ETA (14:45). Det er vanlig for denne skipsgruppen. Skipet er rutegående og vurderes ikke av modellen.",
+      "skip": "NORDNORGE"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3391094,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:48:58+01:00",
+      "fakta_sha256": "ad905a7bb4702f3ab878ee43770871877c7a72e3cc45bb6fe47739a3ad4e127d",
+      "tekst": "Ventes inn i havneområdet kl. 09:56, 64 min før rapportert ETA (11:00). Det er vanlig for denne skipsgruppen. Skipet var allerede i havneområdet.",
+      "skip": "BERGEN ENERGY"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3391190,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:06+01:00",
+      "fakta_sha256": "3bdb96312e80c429a1263bc13b75960b689d372deaf5ef9a8c239a825e1f6fbb",
+      "tekst": "Ventes inn i havneområdet kl. 12:56, 64 min før rapportert ETA (14:00). Det er vanlig for denne skipsgruppen.",
+      "skip": "ELDJARN"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": 3391462,
+      "prediktor": "Modell v1",
+      "prompt_versjon": "begrunnelse-v8",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:25+01:00",
+      "fakta_sha256": "77933c22220b804287bf9a1d7fdbb20480747891e212ae54b52a35160ee16018",
+      "tekst": "Ventes inn i havneområdet kl. 15:26, 64 min før rapportert ETA (16:30). Det er vanlig for denne skipsgruppen. Skipet var allerede i havneområdet.",
+      "skip": "SIEM PEARL"
+    },
+    {
+      "naa": "2025-10-08T08:00:00+02:00",
+      "anlop": "brief",
+      "prediktor": "Modell v1",
+      "prompt_versjon": "brief-v4",
+      "modell": "deepseek/deepseek-v4.1-flash-1017:floor",
+      "tatt_opp": "2026-12-02T14:49:31+01:00",
+      "fakta_sha256": "0fffad0aa9685ca3c873733285dc572b5d82b9f4dc9d0c09639050360ee181de",
+      "tekst": "1 anløp har varsel. OCEAN RESPONSE ventes inn i havneområdet ons kl. 15:22, 2 t 41 min senere enn vanlig for skipsgruppen. OCEAN RESPONSE var 19 km fra havna med 8,7 knop på vei mot havna ved siste posisjon, og rekker fram til rapportert ETA med farten ved siste posisjon, men avgang fra Ågotnes var ikke registrert per ons 08.10 07:45. Skipet har 17 tidligere anløp, i snitt omtrent 32 min tidligere enn vanlig for skipsgruppen."
+    }
+  ]
+}
