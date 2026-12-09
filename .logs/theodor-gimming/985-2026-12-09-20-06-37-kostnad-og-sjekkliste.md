@@ -31,3 +31,23 @@ Alt skulle ligge i én PR, som Claude merger når suiten er grønn.
 ### Åpne punkter
 - Felipe kjører klone-testen for E3-S07 (står i `issues.md`).
 - Lesersjekken av briefen (FR12) og omskrivingen av rapporten gjenstår (står i `issues.md`).
+
+## 2026-12-09 kl. 20:41 — Theodor Gimming
+
+### Oppgave
+Føre inn Felipes klone-test for E3-S07, skrive funnet om den gamle lokale kopien i `notater.md`, oppdatere `issues.md`, og sette E3-S07 og «README stemmer med koden» til ✅. Merge når suiten er grønn.
+
+### Plan
+- Tiden manglet i det Theodor limte inn. Claude spurte, og Theodor oppga ca. 3–5 min som et anslag.
+- Loggen for klone-testen ligger i Felipes mappe, som avtalt i `issues.md` og som ved klone-testen 03.11.
+
+### Resultat
+- Klone-testen er ført i [`.logs/felipe-knudstad-lopez/`](../felipe-knudstad-lopez/).
+- **README:** «Tid»-linjen sier nå ca. 3–5 min, merket som et anslag.
+- **`epics.md`:** E3-S07 er ✅, med en ny linje i endringsloggen.
+- **Sjekklista §1.6:** «README stemmer med koden» er ✅.
+- **`issues.md`:** punktet om klone-testen er lukket.
+- **`notater.md`:** nytt funn om den gamle lokale kopien.
+
+### Åpne punkter
+Ingen nye. Lesersjekken av briefen (FR12) og omskrivingen av rapporten står fortsatt i `issues.md`.

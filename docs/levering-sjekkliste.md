@@ -63,11 +63,11 @@ Sensor kloner repoet ved fristen, følger README, kjører appen og testene, lese
 |---|---|---|
 | Hva appen gjør og for hvem, med skjermbilde | ✅ | README «Om prosjektet» og skjermbilde av hovedskjermen. |
 | Forutsetninger med versjon | ✅ | Python 3.9 eller nyere, og git. |
-| Steg-for-steg-kommandoer som kan kopieres | ✅ | «Kom i gang». Klone-testen 03.11 tok ca. 4 min. |
+| Steg-for-steg-kommandoer som kan kopieres | ✅ | «Kom i gang». Klone-testen 03.11 tok ca. 4 min, og klone-testen med KI-laget 09.12 ca. 3–5 min (anslått). |
 | Miljøvariabler med eksempelfil | ✅ | `.env.example` og README «KI-laget»: testmodus som standard, ekte modus med `LLM_MODUS` og `OPENROUTER_API_KEY` i terminalen, og demovinduet med opptaket (E3-S07, PR #16, 09.12). |
 | Hvordan testene kjøres | ✅ | `pytest` og regresjonstesten. |
 | Oversikt over mappestrukturen og lenker til prosessdokumentene | ✅ | README «Dokumentasjon og prosess» og «Mappestruktur» (E0-S24, PR #17, 09.12). |
-| README stemmer med koden | ◐ | E1, E2 og AI-laget (E3) er beskrevet. Navneformen er «Theodor Gimming Hoffstrøm» i README og rapporten (PR #17). Klone-testen med AI-laget gjenstår, og den kjøres av Felipe, fordi Thomas' Mac ble ødelagt (09.12). |
+| README stemmer med koden | ✅ | E1, E2 og AI-laget (E3) er beskrevet. Navneformen er «Theodor Gimming Hoffstrøm» i README og rapporten (PR #17). Felipe kjørte klone-testen med KI-laget 09.12 i en tom mappe mot `main`, og den virket (841 grønne, ca. 3–5 min anslått). Thomas' Mac var ødelagt. |
 
 ### 1.7 Ryddighet i repoet (5 %)
 
