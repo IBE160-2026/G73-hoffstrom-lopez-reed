@@ -47,3 +47,6 @@
 - [ ] 2026-11-23 [e3-s05-forstyrrelsesbrief](991-2026-11-19-15-41-32-e3-s05-forstyrrelsesbrief.md) — Thomas (PR #11) og Felipe (PR #12) skriver en kommentar på PR-en sin om hva de sjekket før merge. Begge ble merget uten review 23.11. Fra nå kreves en godkjent review (Approve) før merge
 - [ ] 2026-11-23 [e3-s05-forstyrrelsesbrief](991-2026-11-19-15-41-32-e3-s05-forstyrrelsesbrief.md) — E3-S06: opptak av ekte svar for demovinduene 08.10.2025 08:00 og 17.09.2025 08:00 (`scripts/ta_opp_begrunnelser.py`, FR13)
 - [ ] 2026-11-23 [e3-s05-forstyrrelsesbrief](991-2026-11-19-15-41-32-e3-s05-forstyrrelsesbrief.md) — E3-S07: README for AI-laget (testmodus og ekte modus), og klone-testen kjøres på nytt
+- [ ] 2026-12-02 [rapport-faktautkast](987-2026-12-02-15-32-19-rapport-faktautkast.md) — refleksjonsrapporten (PR #18): gruppa skriver om alle UTKAST-avsnitt med egne ord, og skriver vurderingene i 3.2, 4.3, 4.4, 5.1–5.4, 6.3 og 7.1–7.3
+- [ ] 2026-12-02 [rapport-faktautkast](987-2026-12-02-15-32-19-rapport-faktautkast.md) — Thomas har ingen hendelser i `notater.md` til 7.4. Han finner selv hendelser fra felles arbeid
+- [ ] 2026-12-02 [rapport-faktautkast](987-2026-12-02-15-32-19-rapport-faktautkast.md) — før innlevering: fjern råstoffet til 7.4 i kapittel 8 i rapporten, og fyll inn student-ID, dato og ordantall
