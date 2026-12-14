@@ -501,4 +501,4 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 - **2026-12-02** — E3-S07 er ◐: README forklarer KI-laget, testmodus som standard, merkene på skjerm A og C, ekte modus med miljøvariabler og kallgrensen. README beskriver opptaket fra PR #14, så PR-en merges etter den. Klone-testen gjenstår (Thomas) (Theodor Gimming).
 - **2026-12-09** — E3-S07 er ferdig. Felipe kjørte klone-testen med KI-laget mot `main` (841 grønne, ca. 3–5 min, anslått), og tiden står i README. E3-S01–S07 er dermed ferdige, og E3-S08 (kart) er ikke startet (Theodor Gimming).
 - **2026-12-09** — E3-S08 (kart, FR14) er utsatt, fordi det ikke er tid før levering 15.12. Ingenting er bygd, og storyen står som videre arbeid (Theodor Gimming).
-- **2026-12-15** — E0-S20 er ferdig. Den endelige refleksjonsrapporten er levert som PDF på Wiseflow. `docs/refleksjon/rapport.md` sier nå bare det, og utkastene ligger i git-historikken (Theodor Gimming).
+- **2026-12-15** — E0-S20 er ferdig. Den endelige refleksjonsrapporten er levert som Markdown (.md) på Wiseflow. `docs/refleksjon/rapport.md` sier nå bare det, og utkastene ligger i git-historikken (Theodor Gimming).
