@@ -49,7 +49,7 @@ Status: ☐ ikke startet · ◐ pågår · ✅ ferdig · ✗ forkastet · ⏸ ut
 | E0-S17 | Omfangssjekk for E1: MÅ/KAN, UU-minimum lagt inn i MÅ, avhengigheter koblet om | `docs/epics.md` | ✅ |
 | E0-S18 | To avgjørelser før E1-S06: vinduet velger på rapportert ETA i v1, og tider vises avrundet til nærmeste minutt (bare visning) | `docs/epics.md`, `docs/ux/dashbord.md` | ✅ |
 | E0-S19 | Resten av faglærers tilbakemelding på PRD-en (punkt 4.2–4.5 og kapittel 5): FR11a og FR11b (feil og kostnad i AI-laget, mock-fallback), UJ-1 og UJ-2, testbare kriterier for FR5–FR7 og FR14, ordliste, FR9 før FR9a, A1 inline | `docs/prd.md` | ✅ |
-| E0-S20 | Refleksjonsrapporten opprettet etter kursmalen, med utkast til svar på faglærers to refleksjonsspørsmål. De individuelle refleksjonene står tomme. | `docs/refleksjon/rapport.md` | ◐ utkast |
+| E0-S20 | Refleksjonsrapporten opprettet etter kursmalen, med utkast til svar på faglærers to refleksjonsspørsmål. De individuelle refleksjonene står tomme. | `docs/refleksjon/rapport.md` | ✅ |
 | E0-S21 | Vercel-deploy: eget inngangspunkt (`wsgi.py`), Python 3.12, utelatelser i bunten, test av at appen ikke skriver til disk. Arkitektur §11. I produksjon på <https://g73-hoffstrom-lopez-reed.vercel.app> (PR #7). | `wsgi.py`, `.python-version`, `vercel.json`, `tests/test_wsgi.py`, `docs/arkitektur.md`, `README.md` | ✅ |
 | E0-S22 | `technology.md` fjernet etter faglærers svar (rest, ikke et krav). `.env.example` har fått `OPENROUTER_API_KEY` for kursnøkkelen. Den lokale `.env` er ignorert av git. | `_bmad-output/planning-artifacts/architecture/`, `.env.example` | ✅ |
 | E0-S23 | Sjekkliste før levering 15.12: krav fra sensorveiledningen og rapportmalen med status, det som gjenstår i E3, rapportarbeidet og forslag til fordeling | `docs/levering-sjekkliste.md` | ✅ |
@@ -501,3 +501,4 @@ UU1–UU7 er ikke KAN. Minimumskravene står som akseptansekriterier i E1-S06 (d
 - **2026-12-02** — E3-S07 er ◐: README forklarer KI-laget, testmodus som standard, merkene på skjerm A og C, ekte modus med miljøvariabler og kallgrensen. README beskriver opptaket fra PR #14, så PR-en merges etter den. Klone-testen gjenstår (Thomas) (Theodor Gimming).
 - **2026-12-09** — E3-S07 er ferdig. Felipe kjørte klone-testen med KI-laget mot `main` (841 grønne, ca. 3–5 min, anslått), og tiden står i README. E3-S01–S07 er dermed ferdige, og E3-S08 (kart) er ikke startet (Theodor Gimming).
 - **2026-12-09** — E3-S08 (kart, FR14) er utsatt, fordi det ikke er tid før levering 15.12. Ingenting er bygd, og storyen står som videre arbeid (Theodor Gimming).
+- **2026-12-15** — E0-S20 er ferdig. Den endelige refleksjonsrapporten er levert som PDF på Wiseflow. `docs/refleksjon/rapport.md` sier nå bare det, og utkastene ligger i git-historikken (Theodor Gimming).

@@ -210,7 +210,7 @@ Planene ble brukt og oppdatert underveis. Hvert dokument har en endringslogg med
 - [`.logs/`](.logs/): én mappe per gruppemedlem, med en logg per arbeidsøkt (oppgave, plan, resultat og åpne punkter). Åpne punkter står i `issues.md` i hver mappe.
 - [`docs/refleksjon/notater.md`](docs/refleksjon/notater.md): KI-feil vi fanget, med dato og commit.
 - [`docs/prompts/`](docs/prompts/): promptloggen fra den tidlige fasen (september og oktober).
-- [`docs/refleksjon/rapport.md`](docs/refleksjon/rapport.md): refleksjonsrapporten.
+- [`docs/refleksjon/rapport.md`](docs/refleksjon/rapport.md): den endelige refleksjonsrapporten er levert som PDF på Wiseflow. Utkastene ligger i git-historikken.
 
 ## Mappestruktur
 
